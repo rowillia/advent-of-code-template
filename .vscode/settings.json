@@ -9,7 +9,7 @@
         }
     },
     "python.testing.pytestArgs": [
-        "python"
+        "aoc"
     ],
     "[python]": {
         "editor.codeActionsOnSave": {
