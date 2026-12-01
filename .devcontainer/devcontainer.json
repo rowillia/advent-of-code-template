@@ -35,8 +35,10 @@
     "UV_LINK_MODE": "copy"
   },
   // Runs when a Codespaces prebuild is created or refreshed (and on normal
-  // creation), so prebuilt codespaces start with dependencies installed.
-  "updateContentCommand": "uv sync --frozen && uv pip install -e .",
+  // creation), so prebuilt codespaces start with dependencies and the
+  // pre-commit hook environments already installed, and with the project's
+  // JupyterLab linked onto PATH for Codespaces' "Open in JupyterLab".
+  "updateContentCommand": "uv sync --frozen && uv pip install -e . && uv run pre-commit install --install-hooks && bash .devcontainer/link-jupyterlab.sh",
   "postCreateCommand": "echo '\n# Auto-activate venv and source .env\nif [ -f ${containerWorkspaceFolder}/.env ]; then set -a; source ${containerWorkspaceFolder}/.env; set +a; fi\nif [ -f ${containerWorkspaceFolder}/.venv/bin/activate ]; then source ${containerWorkspaceFolder}/.venv/bin/activate; fi' >> ~/.zshrc",
   "postStartCommand": "uv run pre-commit install",
   "remoteUser": "vscode",
