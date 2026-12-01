@@ -33,11 +33,15 @@
     "PYTHONUNBUFFERED": "True",
     "UV_LINK_MODE": "copy"
   },
-  "postCreateCommand": "uv sync --frozen && uv pip install -e . && echo '\n# Auto-activate venv and source .env\nif [ -f ${containerWorkspaceFolder}/.env ]; then set -a; source ${containerWorkspaceFolder}/.env; set +a; fi\nif [ -f ${containerWorkspaceFolder}/.venv/bin/activate ]; then source ${containerWorkspaceFolder}/.venv/bin/activate; fi' >> ~/.zshrc",
+  // Runs when a Codespaces prebuild is created or refreshed (and on normal
+  // creation), so prebuilt codespaces start with dependencies installed.
+  "updateContentCommand": "uv sync --frozen && uv pip install -e .",
+  "postCreateCommand": "echo '\n# Auto-activate venv and source .env\nif [ -f ${containerWorkspaceFolder}/.env ]; then set -a; source ${containerWorkspaceFolder}/.env; set +a; fi\nif [ -f ${containerWorkspaceFolder}/.venv/bin/activate ]; then source ${containerWorkspaceFolder}/.venv/bin/activate; fi' >> ~/.zshrc",
   "postStartCommand": "uv run pre-commit install",
   "remoteUser": "vscode",
   "features": {
-    "github-cli": "latest"
+    "github-cli": "latest",
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   },
   "secrets": {
     "ADVENT_SESSION_COOKIE": {
