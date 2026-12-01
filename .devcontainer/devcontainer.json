@@ -41,6 +41,9 @@
   "remoteUser": "vscode",
   "features": {
     "github-cli": "latest",
+    // Claude Code needs Node.js and npm; its own fallback install doesn't
+    // provide npm on this Debian base image.
+    "ghcr.io/devcontainers/features/node:1": {},
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   },
   "secrets": {
